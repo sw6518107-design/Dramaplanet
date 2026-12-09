@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0f">
+  <title>Drama Planet</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root{--bg:#0b0b0f;--card:#16161e;--red:#ff2a55;--gold:#f5c518;--text:#fff;--muted:#9ca3af}
+    *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,sans-serif}
+    body{overflow:hidden}.app{height:100dvh;display:flex;flex-direction:column}.main{flex:1;min-height:0;overflow-y:auto;padding-bottom:16px}
+    header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#0b0b0ff2;border-bottom:1px solid #ffffff14}
+    h1{margin:0;font-size:18px}.logo{background:linear-gradient(135deg,#ff2a55,#ff512f);background-clip:text;-webkit-text-fill-color:transparent;font-weight:900}
+    .coins{color:var(--gold);font-weight:800;background:#20202c;border-radius:16px;padding:7px 10px;font-size:12px}
+    .search{margin:10px 14px}.search input{width:100%;border:1px solid #ffffff14;border-radius:20px;background:var(--card);color:#fff;padding:11px 14px;outline:none}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:10px 14px}.card{min-width:0}.poster{aspect-ratio:3/4;border-radius:10px;background:linear-gradient(145deg,#49101e,#23233a);display:flex;align-items:end;padding:8px;overflow:hidden;cursor:pointer}
+    .poster strong{font-size:12px}.title{font-size:12px;font-weight:700;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card small{color:var(--muted)}
+    .hero{margin:10px 14px;border-radius:14px;min-height:170px;padding:14px;display:flex;align-items:end;background:linear-gradient(180deg,#0000,#0b0b0fe8),linear-gradient(135deg,#6d1531,#24234c)}
+    .hero button,.unlock{border:0;border-radius:20px;background:linear-gradient(135deg,#ff2a55,#ff512f);color:#fff;padding:8px 13px;font-weight:800;margin-top:8px}
+    nav{height:calc(58px + env(safe-area-inset-bottom));flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #ffffff14;background:#0f0f15;padding-bottom:env(safe-area-inset-bottom)}
+    nav button{border:0;background:none;color:var(--muted);font-size:11px}.screen{display:none}.screen.active{display:block}.player{height:100%;background:#000}.player video{width:100%;height:100%;object-fit:cover}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <main class="main">
+      <section id="home" class="screen active"><header><div class="logo">DRAMA PLANET</div><div class="coins">🪙 <span id="coins">5</span></div></header>
+        <div class="search"><input id="search" type="search" placeholder="Search dramas" oninput="filterDramas()"></div>
+        <div class="hero"><div><strong>Fightclare: Underground Reign</strong><br><small>Episodes 1–5 free</small><br><button onclick="openDrama(0)">Watch</button></div></div>
+        <div class="grid" id="grid"></div>
+      </section>
+      <section id="discover" class="screen"><header><h1>Discover</h1></header><div class="grid" id="discoverGrid"></div></section>
+      <section id="list" class="screen"><header><h1>My List</h1></header><div id="savedList" style="padding:14px;color:#9ca3af">No saved dramas</div></section>
+      <section id="profile" class="screen"><header><h1>Profile</h1></header><div style="padding:14px"><div class="coins">🪙 <span id="profileCoins">5</span> Tokens</div></div></section>
+    </main>
+    <nav><button onclick="show('home')">Home</button><button onclick="show('discover')">Discover</button><button onclick="show('list')">My List</button><button onclick="show('profile')">Profile</button></nav>
+  </div>
+  <script>
+    const dramas=[
+      {title:'Fightclare: Underground Reign',type:'Action'},
+      {title:"The CEO's Hidden Heir",type:'Drama'},
+      {title:'Betrayed at Midnight',type:'Revenge'},
+      {title:"Billionaire's Contract Bride",type:'Romance'},
+      {title:'Hidden Identity',type:'Suspense'},
+      {title:'Empire of Lies',type:'Family'}
+    ];
+    let coins=Number(localStorage.getItem('dpCoins')||5);
+    function render(){
+      document.querySelectorAll('[id$="Coins"],[id="coins"]').forEach(e=>e.textContent=coins);
+      const q=(document.getElementById('search')?.value||'').toLowerCase();
+      const items=dramas.filter(d=>d.title.toLowerCase().includes(q));
+      const html=items.map((d,i)=>`<div class="card" onclick="openDrama(${dramas.indexOf(d)})"><div class="poster"><strong>${d.type}</strong></div><div class="title">${d.title}</div><small>Ep 1–5 free</small></div>`).join('');
+      document.getElementById('grid').innerHTML=html;document.getElementById('discoverGrid').innerHTML=html;
+    }
+    function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+    function filterDramas(){render();show('home')}
+    function openDrama(i){const d=dramas[i];localStorage.setItem('dpLast',d.title);alert(d.title+' — add a real video URL in this file when you are ready.')}
+    render();
+  </script>
+  <script src="analyst-a.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Drama Planet",
+  "short_name": "Drama Planet",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B0F",
+  "theme_color": "#0B0B0F",
+  "icons": []
+}
